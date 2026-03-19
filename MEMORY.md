@@ -13,8 +13,8 @@
 - Aza8 / estruturação da Vitória: `memory/projects/aza8.md`
 
 ## Sessões
-- Sessões recentes: `memory/sessions/YYYY-MM-DD.md`
-- Legado pré-migração: `memory/2026-03-18.md`
+- Padrão atual: `memory/sessions/YYYY-MM-DD.md`
+- Legado pré-migração: `memory/2026-03-18.md` *(mantido apenas como histórico de transição; não usar como padrão novo)*
 
 ## Integrações
 - Mapa de integrações e ferramentas: `memory/integrations/`

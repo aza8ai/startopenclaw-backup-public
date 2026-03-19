@@ -16,7 +16,10 @@ Se algo importa, precisa ser escrito. O que não está em arquivo se perde com o
 ### Sufixos de anexos do OpenClaw são identificadores técnicos (19/03/2026)
 Quando arquivos chegam como anexo, o OpenClaw pode adicionar um sufixo único ao nome (ex.: `people---uuid.md`). Esse sufixo serve para evitar conflito e sobrescrita. Na prática, para leitura humana e organização do curso, o que importa é o nome lógico do arquivo, não o identificador técnico.
 
-### Antes de presumir segredo ausente, auditar o caminho seguro existente (19/03/2026)
-Neste host, a ausência de hardcode não significa ausência de acesso. O padrão correto pode estar no ambiente do root/serviço via 1Password Service Account. Antes de inventar nova integração, auditar o fluxo já montado.
+### 1Password é a rota exclusiva para segredos (19/03/2026)
+Tokens, senhas e credenciais devem ser acessados exclusivamente via 1Password neste ambiente. Novos segredos serão cadastrados manualmente pelo CEO no 1Password; a Vitória deve apenas consultar e usar pelo fluxo seguro já definido, sem improvisar rotas alternativas.
+
+### Antes de presumir falha no 1Password, conferir o fluxo já validado (19/03/2026)
+Se o acesso via 1Password já tiver sido validado neste host, isso deve ser tratado como caminho padrão. Antes de concluir que há bloqueio, ausência de segredo ou necessidade de nova abordagem, conferir a memória e reutilizar primeiro o fluxo seguro já comprovado.
 
 [Workarounds temporários, bugs específicos e configs que podem mudar]

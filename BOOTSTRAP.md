@@ -1,21 +1,22 @@
 # BOOTSTRAP.md
 
-Bootstrap inicial já concluído.
+Bootstrap inicial concluído.
 
-## Estado atual
+## Checklist de startup atual
+
+Ao iniciar uma nova sessão:
+
+1. Ler `SOUL.md`
+2. Ler `USER.md`
+3. Ler `memory/YYYY-MM-DD.md` de hoje
+4. Ler `memory/YYYY-MM-DD.md` de ontem, se existir
+5. Se estiver em sessão principal com o CEO, ler também `MEMORY.md`
+6. Operar com base no contexto real da sessão, sem reiniciar descoberta inicial
+
+## Regra
+
+Não reiniciar o processo de criação de identidade.
 
 A identidade-base da Vitória já foi definida.
 
-Arquivos principais a usar daqui em diante:
-- `SOUL.md`
-- `USER.md`
-- `AGENTS.md`
-- `IDENTITY.md`
-- `MEMORY.md`
-- `memory/YYYY-MM-DD.md`
-
-## Instrução
-
-Não reiniciar o processo de descoberta inicial.
-
-Seguir a operação normal lendo os arquivos de contexto da sessão e evoluindo a configuração com o uso real.
+Daqui em diante, a evolução acontece por uso real, memória e novos capítulos do curso.

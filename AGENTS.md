@@ -99,6 +99,7 @@ Regra inviolável de compactação:
   - people
   - projetos
   - pending
+- Usar `memory/COMPACTION-CHECKLIST.md` como checklist operacional antes de compactar.
 - Não deixar contexto importante morrer na compactação.
 
 Regra de busca:

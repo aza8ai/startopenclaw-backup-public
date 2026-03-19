@@ -13,4 +13,7 @@ Se algo importa, precisa ser escrito. O que não está em arquivo se perde com o
 
 ## ⏳ Táticas
 
+### Sufixos de anexos do OpenClaw são identificadores técnicos (19/03/2026)
+Quando arquivos chegam como anexo, o OpenClaw pode adicionar um sufixo único ao nome (ex.: `people---uuid.md`). Esse sufixo serve para evitar conflito e sobrescrita. Na prática, para leitura humana e organização do curso, o que importa é o nome lógico do arquivo, não o identificador técnico.
+
 [Workarounds temporários, bugs específicos e configs que podem mudar]

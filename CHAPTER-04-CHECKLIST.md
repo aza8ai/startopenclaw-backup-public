@@ -96,11 +96,15 @@
 - Compactação documentada e reforçada
 - Camada avançada aplicada e validada no schema real do OpenClaw
 
-### Ponto de atenção
-- Busca semântica ainda não está operacional porque não há provider de embeddings configurado
-- `openclaw memory status --deep` mostra `Indexed: 0/13 files · 0 chunks` e `Provider: none`
+### Validação final
+- `openclaw memory status --deep` confirmou provider `openai`
+- `Sources: memory, sessions`
+- `Indexed: 16/16 files · 429 chunks`
+- `memory · 14/14 files · 18 chunks`
+- `sessions · 2/2 files · 411 chunks`
+- Embeddings, Vector e FTS prontos
 
-### Falta para 100%
-- Configurar provider de embeddings para semantic recall real
-- Validar indexação da memória com chunks reais
+### Conclusão
+- Módulo 4 concluído com 100%
+ção da memória com chunks reais
 - Só então declarar o módulo encerrado com 100%

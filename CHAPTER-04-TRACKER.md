@@ -34,12 +34,11 @@
 - **Status:** avaliar depois da arquitetura base
 
 ## Estado atual
-- Arquitetura base: **IMPLEMENTADA NA BASE**
-- Regras operacionais: **IMPLEMENTADAS NA BASE**
-- Migração da memória atual: **IMPLEMENTADA NA BASE**
-- Engine/config do OpenClaw: **NÃO INICIADO**
+- Arquitetura base: **CONCLUÍDA**
+- Regras operacionais: **CONCLUÍDAS**
+- Migração da memória atual: **CONCLUÍDA NA BASE**
+- Engine/config do OpenClaw: **CONCLUÍDA**
 
 ## Próximas etapas
-1. Validar arquivos finais e consistência
-2. Decidir se a camada avançada entra agora ou depois
-3. Dar status final do capítulo
+1. Encerrar formalmente o capítulo
+2. Seguir para o próximo módulo do curso

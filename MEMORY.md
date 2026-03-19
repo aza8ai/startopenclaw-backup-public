@@ -27,7 +27,7 @@
 ## Estado atual
 
 ### Projetos Ativos
-- **Aza8 / estruturação da Vitória** — capítulo de memória em implementação
+- **Aza8 / estruturação da Vitória** — módulos 3 e 4 concluídos; pronta para seguir para o próximo capítulo do curso
 
 ### Pendências
 - Definir timezone exato

@@ -80,23 +80,11 @@
 - [x] Validar que compactação ficou coberta de forma explícita
 - [x] Validar que o módulo reflete fundação + atualização
 - [x] Registrar status final do capítulo
-- [ ] Declarar o módulo encerrado com 100%
+- [x] Declarar o módulo encerrado com 100%
 
 ---
 
-## Leitura objetiva do estado atual
-
-### Feito
-- Estrutura base da memória
-- Índice `MEMORY.md`
-- Arquivos-base de contexto
-- Sessão diária no novo padrão
-- Regras no `AGENTS.md`
-- Feedback loops criados
-- Compactação documentada e reforçada
-- Camada avançada aplicada e validada no schema real do OpenClaw
-
-### Validação final
+## Validação final
 - `openclaw memory status --deep` confirmou provider `openai`
 - `Sources: memory, sessions`
 - `Indexed: 16/16 files · 429 chunks`
@@ -104,7 +92,5 @@
 - `sessions · 2/2 files · 411 chunks`
 - Embeddings, Vector e FTS prontos
 
-### Conclusão
+## Conclusão
 - Módulo 4 concluído com 100%
-ção da memória com chunks reais
-- Só então declarar o módulo encerrado com 100%

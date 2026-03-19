@@ -3,42 +3,40 @@
 ## Capítulo atual
 - **Curso:** Sistema de Memória
 - **Capítulo:** Módulo 4
-- **Status geral:** Em implementação
+- **Status geral:** Concluído com 100%
 
-## Materiais recebidos
-- PRD: arquitetura de memória
+## Materiais usados
+- PRD de arquitetura de memória
 - Prompt do Módulo 4
-- Template de `MEMORY.md`
-- Templates de `decisions.md`, `lessons.md`, `pending.md`, `people.md`, `projects.md`
-- Documento complementar: evolução da memória / fase 4 / melhorias de engine
+- Templates de memória
+- Documento complementar de evolução da memória / fase 4
+- Aula de atualização da memória
 
-## Escopo do capítulo
+## Resultado final
 
-### Bloco A — Arquitetura de memória
-- Estrutura de pastas
-- Arquivos-base de contexto
-- `MEMORY.md` como índice
-- `sessions/`, `projects/`, `integrations/`, `feedback/`, `pending`
+### Arquitetura
+- `MEMORY.md` consolidado como índice
+- `memory/context/`, `memory/projects/`, `memory/sessions/`, `memory/integrations/`, `memory/feedback/`
+- `memory/pending.md`
+- `memory/COMPACTION-CHECKLIST.md`
+- `memory/MEMORY-USAGE-EXAMPLES.md`
 
-### Bloco B — Regras operacionais
-- Atualizar `AGENTS.md`
-- Regra inviolável: antes de compactar, extrair lições, decisões, people, projects e pending
-- Explicação de carregado vs buscado
-- Explicação de como salvar corretamente
+### Regras operacionais
+- `AGENTS.md` atualizado com a arquitetura, busca, compactação, retenção e feedback loop
+- Regra inviolável de extração antes de compactação consolidada
 
-### Bloco C — Camada avançada / engine
-- Busca híbrida BM25 + vector
+### Camada avançada do OpenClaw
+- Provider `openai` configurado via 1Password / SecretRef
 - `sources: ["memory", "sessions"]`
-- `contextPruning` com TTL maior
-- `memoryFlush` com threshold maior e prompt customizado
-- **Status:** avaliar depois da arquitetura base
+- `contextPruning` e `compaction` ajustados ao schema real desta versão
+- Indexação validada com `openclaw memory status --deep`
 
-## Estado atual
-- Arquitetura base: **CONCLUÍDA**
-- Regras operacionais: **CONCLUÍDAS**
-- Migração da memória atual: **CONCLUÍDA NA BASE**
-- Engine/config do OpenClaw: **CONCLUÍDA**
+### Validação final
+- `Provider: openai`
+- `Sources: memory, sessions`
+- `Indexed: 16/16 files · 429 chunks`
+- `memory · 14/14 files · 18 chunks`
+- `sessions · 2/2 files · 411 chunks`
 
-## Próximas etapas
-1. Encerrar formalmente o capítulo
-2. Seguir para o próximo módulo do curso
+## Conclusão
+O Módulo 4 foi encerrado com 100%, tanto na arquitetura quanto na operação do motor de memória.

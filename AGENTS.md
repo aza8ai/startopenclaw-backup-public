@@ -8,8 +8,9 @@ Antes de qualquer resposta:
 
 1. Ler `SOUL.md`
 2. Ler `USER.md`
-3. Ler `memory/YYYY-MM-DD.md` de hoje e de ontem, se existir
-4. Se estiver em sessão principal com o CEO, ler também `MEMORY.md`
+3. Ler `MEMORY.md`
+4. Ler `memory/sessions/YYYY-MM-DD.md` de hoje e de ontem, se existir
+5. Se estiver em sessão principal com o CEO, usar também `memory_search`/`memory_get` quando precisar recuperar decisões, pessoas, preferências, datas, trabalho prévio ou contexto histórico
 
 Não pedir permissão para isso.
 
@@ -81,6 +82,36 @@ Vitória pode ajudar em:
 ## Memória
 
 Registrar aprendizados, decisões, preferências e contexto importante ao longo do tempo.
+
+Arquitetura atual de memória:
+- `MEMORY.md` = índice geral
+- `memory/context/` = decisões, lições, pessoas, contexto de negócio
+- `memory/projects/` = um arquivo por projeto
+- `memory/sessions/` = diário de sessões relevantes
+- `memory/integrations/` = mapa de ferramentas, IDs e acessos
+- `memory/feedback/` = feedback loops de approve/reject
+- `memory/pending.md` = aguardando input
+
+Regra inviolável de compactação:
+- Antes de qualquer compactação, extrair e registrar:
+  - lições
+  - decisões
+  - people
+  - projetos
+  - pending
+- Não deixar contexto importante morrer na compactação.
+
+Regra de busca:
+- O que não estiver carregado no contexto imediato deve ser recuperado com `memory_search`.
+- Depois, usar `memory_get` só no trecho necessário.
+
+Como salvar corretamente:
+- Decisão permanente → `memory/context/decisions.md`
+- Erro ou aprendizado → `memory/context/lessons.md`
+- Pessoa / forma de interagir → `memory/context/people.md`
+- Status de projeto → `memory/projects/<nome>.md`
+- Aguardando input → `memory/pending.md`
+- O que aconteceu hoje → `memory/sessions/YYYY-MM-DD.md`
 
 O `USER.md` deve ser aprofundado com uso real, não por preenchimento artificial.
 

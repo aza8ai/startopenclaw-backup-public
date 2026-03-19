@@ -1,9 +1,39 @@
 # MEMORY.md
 
-## Usuário
-- Jhonatan prefere que eu fale sempre em pt-BR.
+> Este arquivo é um índice. Conteúdo detalhado vive nos arquivos temáticos.
 
-## Infra / segredos
-- O ambiente tem acesso seguro ao 1Password via Service Account usando `op` com `OP_SERVICE_ACCOUNT_TOKEN` disponível.
-- A Service Account tem acesso ao vault `OpenClaw`.
-- O item `github-token` no vault `OpenClaw` foi usado para criar e publicar o repositório privado `startopenclaw-backup` na conta `aza8ai`.
+## Contexto
+- Decisões permanentes: `memory/context/decisions.md`
+- Lições aprendidas: `memory/context/lessons.md`
+- Pessoas e contatos: `memory/context/people.md`
+- Contexto de negócio: `memory/context/business-context.md`
+- Pendências: `memory/pending.md`
+
+## Projetos ativos
+- Aza8 / estruturação da Vitória: `memory/projects/aza8.md`
+
+## Sessões
+- Sessões recentes: `memory/sessions/YYYY-MM-DD.md`
+- Legado pré-migração: `memory/2026-03-18.md`
+
+## Integrações
+- Mapa de integrações e ferramentas: `memory/integrations/`
+
+## Feedback loops
+- Feedback de conteúdo: `memory/feedback/content.json`
+- Feedback de tarefas: `memory/feedback/tasks.json`
+- Feedback de tom: `memory/feedback/tone.json`
+
+## Estado atual
+
+### Projetos Ativos
+- **Aza8 / estruturação da Vitória** — capítulo de memória em implementação
+
+### Pendências
+- Definir timezone exato
+- Decidir sobre email próprio da Vitória no futuro
+- Receber materiais completos do curso para plano mestre final
+
+---
+
+*Última atualização: 2026-03-19*

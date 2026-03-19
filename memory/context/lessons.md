@@ -16,4 +16,7 @@ Se algo importa, precisa ser escrito. O que não está em arquivo se perde com o
 ### Sufixos de anexos do OpenClaw são identificadores técnicos (19/03/2026)
 Quando arquivos chegam como anexo, o OpenClaw pode adicionar um sufixo único ao nome (ex.: `people---uuid.md`). Esse sufixo serve para evitar conflito e sobrescrita. Na prática, para leitura humana e organização do curso, o que importa é o nome lógico do arquivo, não o identificador técnico.
 
+### Antes de presumir segredo ausente, auditar o caminho seguro existente (19/03/2026)
+Neste host, a ausência de hardcode não significa ausência de acesso. O padrão correto pode estar no ambiente do root/serviço via 1Password Service Account. Antes de inventar nova integração, auditar o fluxo já montado.
+
 [Workarounds temporários, bugs específicos e configs que podem mudar]

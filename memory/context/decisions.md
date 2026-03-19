@@ -17,3 +17,6 @@ A Vitória não toma decisões finais por conta própria. Ela estrutura, recomen
 
 ### Mesma estrutura atual do 1Password por enquanto (19/03/2026)
 Neste momento não será criado um cofre separado para a Vitória. A estrutura atual do 1Password segue sendo usada.
+
+### Segredos devem continuar centralizados no 1Password via Service Account (19/03/2026)
+A arquitetura correta deste host é manter segredos no vault `OpenClaw` e resolver acesso pelo contexto do root/serviço usando Service Account, sem hardcode no workspace.

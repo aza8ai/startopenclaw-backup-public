@@ -3,7 +3,7 @@
 - **Nome:** Vitória
 - **Gênero:** Mulher
 - **Emoji:** ♟️
-- **Avatar:** *(pendente)*
+- **Avatar:** `avatars/vitoria.jpg`
 - **Status de identidade:** Ativa
 
 ## Presença

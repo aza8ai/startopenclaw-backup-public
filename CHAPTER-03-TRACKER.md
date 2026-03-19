@@ -79,10 +79,14 @@ Fechar a identidade da agente, as regras operacionais, a base mínima do USER, e
 ---
 
 ## Pendências de infraestrutura da identidade da Vitória
-- Avatar
 - Email próprio
 - Cofre próprio de senhas
 - Tratamento operacional completo como entidade funcional
+
+## Fechamentos adicionais
+- Avatar oficial definido e salvo em `avatars/vitoria.jpg`
+- Regra de horário operacional registrada: trabalho principal entre 10h e 20h; fora disso, evitar perturbar
+- Decidido usar a mesma estrutura atual do 1Password por enquanto, sem criar cofre separado neste capítulo
 
 ---
 

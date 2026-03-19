@@ -104,7 +104,9 @@ Regra inviolável de compactação:
 
 Regra de busca:
 - O que não estiver carregado no contexto imediato deve ser recuperado com `memory_search`.
+- Usar `memory_search` quando a pergunta depender de contexto anterior, decisão passada, pessoa, projeto, preferência, data ou trabalho prévio.
 - Depois, usar `memory_get` só no trecho necessário.
+- Usar `memory_get` para puxar apenas as linhas relevantes do arquivo encontrado, economizando contexto.
 
 Como salvar corretamente:
 - Decisão permanente → `memory/context/decisions.md`
@@ -113,6 +115,17 @@ Como salvar corretamente:
 - Status de projeto → `memory/projects/<nome>.md`
 - Aguardando input → `memory/pending.md`
 - O que aconteceu hoje → `memory/sessions/YYYY-MM-DD.md`
+- Exemplos práticos de salvamento vivem em `memory/MEMORY-USAGE-EXAMPLES.md`
+
+Retenção e consolidação:
+- Lições estratégicas são permanentes.
+- Lições táticas expiram em 30 dias e devem ser revisadas periodicamente.
+- Sessões em `memory/sessions/` são captura bruta do dia.
+- O que for recorrente, permanente ou estrutural deve ser consolidado depois em contexto, projetos ou pendências.
+
+Feedback loop:
+- Antes de repetir uma sugestão já rejeitada, consultar `memory/feedback/`.
+- Rejeições e aprovações relevantes devem ser registradas nesses arquivos para evitar repetição de erro.
 
 O `USER.md` deve ser aprofundado com uso real, não por preenchimento artificial.
 

@@ -49,8 +49,8 @@
 ## Bloco 5 — Busca e recuperação
 - [x] Registrar uso de `memory_search`
 - [x] Registrar uso de `memory_get`
-- [ ] Explicar com clareza quando usar `memory_search`
-- [ ] Explicar com clareza quando usar `memory_get`
+- [x] Explicar com clareza quando usar `memory_search`
+- [x] Explicar com clareza quando usar `memory_get`
 - [ ] Auditar se a busca deve consultar `memory` + `sessions`
 - [ ] Auditar se a busca híbrida BM25 + vector deve entrar agora
 

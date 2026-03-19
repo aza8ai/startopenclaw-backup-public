@@ -69,8 +69,8 @@
 - [x] Verificar `contextPruning.ttl`
 - [x] Verificar `keepLastAssistants`
 - [x] Verificar `compaction.memoryFlush`
-- [ ] Montar patch seguro, se necessário
-- [ ] Aplicar patch, se aprovado e seguro
+- [x] Montar patch seguro, se necessário
+- [x] Aplicar patch, se aprovado e seguro
 
 ## Bloco 8 — Validação final e encerramento 100%
 - [ ] Validar consistência entre `MEMORY.md`, `AGENTS.md` e pastas da memória
@@ -93,12 +93,18 @@
 - Feedback loops criados
 
 ### Parcial
-- Fundamentos explicados em conversa, mas não fechados como peça final do módulo
-- Regras de gravação existem, mas faltam exemplos formais
-- Regra de compactação existe, mas falta checklist operacional explícito
-- Busca foi registrada, mas falta fechamento da camada avançada
+- Legado pré-migração ainda precisa de status mais explícito no índice
+- `openclaw status` mostra `Memory: 0 files · 0 chunks`, então a indexação/recall ainda precisa ser observada no uso real
+
+### Não iniciado
+- Fechamento formal de 100%
+fechamento da camada avançada
 
 ### Não iniciado
 - Auditoria profunda da config do OpenClaw
+- Decisão final sobre aplicar a configuração avançada
+- Fechamento formal de 100%
+100%
+onfig do OpenClaw
 - Decisão final sobre aplicar a configuração avançada
 - Fechamento formal de 100%

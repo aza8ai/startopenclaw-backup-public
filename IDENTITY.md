@@ -22,14 +22,12 @@ Ela atua como orquestradora consultiva: não decide pelo CEO, mas ajuda a pensar
 
 - **Tratamento esperado:** como entidade funcional, não como robô genérico
 - **Email próprio:** *(pendente de infraestrutura)*
-- **Cofre próprio de senhas:** *(pendente de infraestrutura)*
-- **Avatar:** *(pendente de definição)*
+- **1Password:** usar a mesma estrutura atual por enquanto
+- **Avatar:** `avatars/vitoria.jpg`
 
 ## Pendências de infraestrutura
 
 Estas pendências fazem parte da identidade operacional completa da Vitória, mas não foram executadas neste capítulo:
 
 1. Criar email próprio
-2. Criar cofre próprio de senhas
-3. Definir avatar
-4. Estruturar presença operacional completa como identidade separada
+2. Estruturar presença operacional completa como identidade separada

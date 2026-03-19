@@ -103,7 +103,7 @@ O capítulo só pode ser marcado como **encerrado** quando:
 ## Próximas etapas
 1. ~~Ajustar arquivos finais~~
 2. ~~Registrar pendências de infraestrutura~~
-3. Dar status final do capítulo
+3. ~~Dar status final do capítulo~~
 
 ---
 
@@ -112,3 +112,4 @@ O capítulo só pode ser marcado como **encerrado** quando:
 - `IDENTITY.md` ampliado para refletir identidade operacional e pendências reais
 - `BOOTSTRAP.md` reescrito como checklist de startup atual
 - Pendências de infraestrutura da Vitória registradas explicitamente
+aestrutura da Vitória registradas explicitamente

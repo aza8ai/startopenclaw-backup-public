@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automações Evolutivas | Curso OpenClaw</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: #ffffff;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 2.5rem 0 1rem 0;
+            color: #feca57;
+            border-bottom: 2px solid rgba(254, 202, 87, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem 0;
+            color: #48dbfb;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            margin: 1.5rem 0 1rem 0;
+            color: #ff6b6b;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #4a4a4a;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: #4a4a4a;
+        }
+
+        strong {
+            color: #feca57;
+            font-weight: 600;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #667eea;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #2c2c2c;
+        }
+
+        .stage {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .stage h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .alert {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(72, 219, 251, 0.1);
+            border-color: #48dbfb;
+        }
+
+        .alert-warning {
+            background: rgba(254, 202, 87, 0.1);
+            border-color: #feca57;
+        }
+
+        .alert-danger {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+        }
+
+        .alert-success {
+            background: rgba(72, 219, 251, 0.1);
+            border-color: #48dbfb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .badge-stage {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+
+        .checklist {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .checklist li {
+            list-style-type: none;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist li::before {
+            content: "☐ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .example {
+            background: rgba(72, 219, 251, 0.05);
+            border: 1px solid rgba(72, 219, 251, 0.2);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .example h5 {
+            color: #48dbfb;
+            margin-bottom: 1rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 2rem 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #71717a;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="emoji">🔄</span>Automações Evolutivas</h1>
+        <p><em>Do manual ao automático: o caminho natural de maturidade de um processo</em></p>
+
+        <hr>
+
+        <h2><span class="emoji">🎯</span>Conceito Central</h2>
+        
+        <div class="alert alert-warning">
+            <strong>Automação não começa com código. Começa com repetição.</strong>
+        </div>
+
+        <p>O erro clássico: tentar automatizar algo que você fez 1 vez. O jeito certo:</p>
+        
+        <ol>
+            <li><strong>Fazer manual</strong> (1-3x) — aprender o processo</li>
+            <li><strong>Documentar como skill</strong> — capturar o conhecimento</li>
+            <li><strong>Criar atalhos</strong> — reduzir fricção</li>
+            <li><strong>Adicionar checks</strong> — detectar quando fazer</li>
+            <li><strong>Automatizar completamente</strong> — deixar rodar sozinho</li>
+        </ol>
+
+        <hr>
+
+        <h2><span class="emoji">📚</span>Os 5 Estágios de Evolução</h2>
+
+        <div class="stage">
+            <h4><span class="badge badge-stage">Estágio 1</span>Manual Puro</h4>
+            <p><strong>Quando:</strong> Tarefa nova, ainda aprendendo</p>
+            <p><strong>Como:</strong> Você faz, descobre os passos, anota mentalmente</p>
+            <p><strong>Exemplo:</strong> "Baixar backup do Notion toda sexta"</p>
+        </div>
+
+        <div class="stage">
+            <h4><span class="badge badge-stage">Estágio 2</span>Skill Documentada</h4>
+            <p><strong>Quando:</strong> Já fez 2-3x, sabe os passos</p>
+            <p><strong>Como:</strong> Cria <code>SKILL.md</code> com checklist ou script</p>
+            <p><strong>Exemplo:</strong> Criar <code>/skills/notion-backup/SKILL.md</code></p>
+        </div>
+
+        <div class="stage">
+            <h4><span class="badge badge-stage">Estágio 3</span>Alias/Atalho</h4>
+            <p><strong>Quando:</strong> Faz toda semana, quer economizar tempo</p>
+            <p><strong>Como:</strong> Criar alias bash ou função rápida</p>
+            <p><strong>Exemplo:</strong> <code>alias backup-notion="./skills/notion-backup/run.sh"</code></p>
+        </div>
+
+        <div class="stage">
+            <h4><span class="badge badge-stage">Estágio 4</span>Heartbeat Check</h4>
+            <p><strong>Quando:</strong> Às vezes esquece de fazer</p>
+            <p><strong>Como:</strong> Adicionar check no <code>HEARTBEAT.md</code></p>
+            <p><strong>Exemplo:</strong> "Sexta-feira? Lembrar de fazer backup."</p>
+        </div>
+
+        <div class="stage">
+            <h4><span class="badge badge-stage">Estágio 5</span>Cron Automático</h4>
+            <p><strong>Quando:</strong> Processo 100% previsível</p>
+            <p><strong>Como:</strong> Cron job roda sozinho, só notifica se der erro</p>
+            <p><strong>Exemplo:</strong> Cron roda toda sexta 18h, manda resultado no Telegram</p>
+        </div>
+
+        <hr>
+
+        <h2><span class="emoji">💡</span>Caso Real: Backup do Notion</h2>
+
+        <h3>Passo 1: Manual Puro (Semana 1)</h3>
+        
+        <p><strong>Como faz:</strong></p>
+        <ol>
+            <li>Abrir Notion no navegador</li>
+            <li>Settings → Export All Workspace Content</li>
+            <li>Escolher formato (Markdown + CSV)</li>
+            <li>Baixar o ZIP</li>
+            <li>Subir no Google Drive (pasta <code>/Backups/Notion/</code>)</li>
+        </ol>
+
+        <p><strong>Descobertas:</strong></p>
+        <ul>
+            <li>Demora ~2 min pra exportar</li>
+            <li>ZIP fica com nome tipo <code>Export-2026-02-25.zip</code></li>
+            <li>Precisa lembrar de fazer toda sexta</li>
+        </ul>
+
+        <div class="alert alert-warning">
+            ⚠️ Ainda não automatiza! Só aprende o processo.
+        </div>
+
+        <hr>
+
+        <h3>Passo 2: Skill Documentada (Semana 2)</h3>
+
+        <p>Você fez pela 3ª vez. Hora de documentar.</p>
+
+        <p><strong>Criar:</strong> <code>/skills/notion-backup/SKILL.md</code></p>
+
+        <pre><code># Notion Backup
+
+**Frequência:** Toda sexta-feira, 18h
+
+## Checklist Manual
+
+1. **Exportar do Notion:**
+   - Ir em Notion Settings
+   - Export → Export All Workspace Content
+   - Formato: Markdown & CSV
+   - Aguardar export (~2 min)
+   - Baixar ZIP
+
+2. **Upload no Google Drive:**
+   ```bash
+   gog drive upload ~/Downloads/Export-*.zip \
+     --parent 1aB2cD3eF4gH5iJ6kL7mN8oP9qR0
+   ```
+
+3. **Limpar Downloads:**
+   ```bash
+   rm ~/Downloads/Export-*.zip
+   ```</code></pre>
+
+        <div class="alert alert-success">
+            <strong>Benefício:</strong> Agora você tem um checklist. Não esquece passos.
+        </div>
+
+        <hr>
+
+        <h3>Passo 3: Alias/Atalho (Semana 3)</h3>
+
+        <p><strong>Problema:</strong> Toda sexta você lê o checklist e digita os comandos.</p>
+        <p><strong>Solução:</strong> Criar script executável.</p>
+
+        <p><strong>Criar:</strong> <code>/skills/notion-backup/run.sh</code></p>
+
+        <pre><code>#!/bin/bash
+set -e
+
+echo "🔄 Iniciando backup do Notion..."
+
+# Variáveis
+BACKUP_DIR="$HOME/Downloads"
+DRIVE_FOLDER_ID="1aB2cD3eF4gH5iJ6kL7mN8oP9qR0"
+
+# Passo 1: Avisar pra fazer export manual
+echo "📋 Passo 1: Exportar do Notion"
+echo "   1. Abra: https://www.notion.so/my-settings"
+echo "   2. Export → Export All Workspace Content"
+read -p "✅ Export concluído? (Enter)"
+
+# Passo 2: Encontrar o ZIP
+LATEST_ZIP=$(ls -t $BACKUP_DIR/Export-*.zip | head -1)
+
+# Passo 3: Upload pro Drive
+gog drive upload "$LATEST_ZIP" --parent "$DRIVE_FOLDER_ID"
+
+# Passo 4: Limpar
+rm "$LATEST_ZIP"
+
+echo "✅ Backup concluído!"</code></pre>
+
+        <p><strong>Criar alias:</strong></p>
+        <pre><code>alias backup-notion="/path/to/run.sh"</code></pre>
+
+        <div class="alert alert-success">
+            <strong>Benefício:</strong> Agora você só roda <code>backup-notion</code> — o script guia você.
+        </div>
+
+        <hr>
+
+        <h3>Passo 4: Heartbeat Check (Semana 4)</h3>
+
+        <p><strong>Problema:</strong> Às vezes esquece de rodar na sexta.</p>
+        <p><strong>Solução:</strong> Adicionar check no <code>HEARTBEAT.md</code>.</p>
+
+        <pre><code>## Checks Semanais
+
+### Sexta-feira (18h-20h)
+
+- [ ] **Backup do Notion** — Se não fez hoje, avisar
+  - Comando: `backup-notion`
+  - Verificar último backup no Drive
+  - Se > 7 dias → avisar</code></pre>
+
+        <div class="alert alert-success">
+            <strong>Benefício:</strong> Você não esquece. A Amora te cutuca.
+        </div>
+
+        <hr>
+
+        <h3>Passo 5: Cron Automático (Semana 6)</h3>
+
+        <p><strong>Problema:</strong> Mesmo com lembrete, você tem que fazer manualmente.</p>
+        <p><strong>Solução:</strong> Automatizar usando cron + browser automation.</p>
+
+        <pre><code>cron:
+  jobs:
+    - name: "Backup Notion Semanal"
+      schedule:
+        kind: cron
+        expr: "0 18 * * 5"  # Sexta 18h
+        tz: "America/Sao_Paulo"
+      payload:
+        kind: agentTurn
+        message: "Rodar backup automático do Notion"
+      sessionTarget: isolated
+      delivery:
+        mode: announce
+        channel: telegram
+        to: "1983085858"</code></pre>
+
+        <div class="alert alert-success">
+            <strong>Benefício:</strong> Roda sozinho toda sexta 18h. Você só recebe notificação.
+        </div>
+
+        <hr>
+
+        <h2><span class="emoji">🎯</span>Quando Parar em Cada Estágio</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Estágio</th>
+                    <th>Use quando...</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Manual</strong></td>
+                    <td>Tarefa rara (&lt;1x/mês), processo mudando</td>
+                    <td>Renovar domínio (1x/ano)</td>
+                </tr>
+                <tr>
+                    <td><strong>Skill</strong></td>
+                    <td>Mensal, complexa, passos variam</td>
+                    <td>Deploy de app</td>
+                </tr>
+                <tr>
+                    <td><strong>Alias</strong></td>
+                    <td>Semanal, sempre igual, você decide quando</td>
+                    <td>Relatório de vendas</td>
+                </tr>
+                <tr>
+                    <td><strong>Heartbeat</strong></td>
+                    <td>Semanal, às vezes esquece, timing flexível</td>
+                    <td>Revisar emails importantes</td>
+                </tr>
+                <tr>
+                    <td><strong>Cron</strong></td>
+                    <td>Diária/semanal, 100% previsível, timing fixo</td>
+                    <td>Backup de banco de dados</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2><span class="emoji">📊</span>Regra dos 5 Minutos</h2>
+
+        <pre><code>Tempo economizado = (minutos/tarefa) × (vezes/mês) × 12
+Tempo pra automatizar = X horas
+
+Se (economizado em 1 ano) > (tempo × 3)
+  → Vale a pena</code></pre>
+
+        <div class="example">
+            <h5>Exemplo: Backup do Notion</h5>
+            <p>• 5 min/semana = 4h/ano<br>
+            • Automatizar: 2h<br>
+            • 4h > (2h × 3)? <strong>NÃO</strong></p>
+            <p><strong>Conclusão:</strong> Melhor ficar no alias/heartbeat.</p>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Mas considere:</strong>
+            <ul>
+                <li><strong>Erro humano:</strong> Se sempre esquece → automação vale</li>
+                <li><strong>Custo de falha:</strong> Backup crítico? Vale pela paz de espírito</li>
+                <li><strong>Aprendizado:</strong> Quer aprender? Vale mesmo que não economize tempo</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2><span class="emoji">🚨</span>Armadilhas Comuns</h2>
+
+        <h3>Armadilha 1: Automatizar Cedo Demais</h3>
+        <p><strong>Erro:</strong> Criar cron na primeira vez.</p>
+        <p><strong>Problema:</strong> Processo muda, automação quebra.</p>
+        <p><strong>Solução:</strong> Faça manual 3x antes de automatizar.</p>
+
+        <h3>Armadilha 2: Over-Engineering</h3>
+        <p><strong>Erro:</strong> Sistema complexo com retry, logs, dashboards pra tarefa de 2 min.</p>
+        <p><strong>Problema:</strong> Gastou 10h pra economizar 1h/ano.</p>
+        <p><strong>Solução:</strong> Use a regra dos 5 minutos.</p>
+
+        <h3>Armadilha 3: Esquecer de Monitorar</h3>
+        <p><strong>Erro:</strong> Cron falha silenciosamente.</p>
+        <p><strong>Problema:</strong> Acha que tá funcionando, mas não tá.</p>
+        <p><strong>Solução:</strong> SEMPRE configure <code>delivery.mode: announce</code>.</p>
+
+        <h3>Armadilha 4: Automação Sem Escape Hatch</h3>
+        <p><strong>Erro:</strong> Cron manda email sozinho, sem revisar.</p>
+        <p><strong>Problema:</strong> Erro constrangedor enviado pra 500 pessoas.</p>
+        <p><strong>Solução:</strong> Pra ações críticas, cron gera <strong>draft</strong> — humano revisa.</p>
+
+        <hr>
+
+        <h2><span class="emoji">📝</span>Checklist de Decisão</h2>
+
+        <div class="checklist">
+            <ul>
+                <li>Já fiz isso manualmente 3+ vezes?</li>
+                <li>Os passos são sempre os mesmos?</li>
+                <li>Demora > 5 min toda vez?</li>
+                <li>Esqueço de fazer com frequência?</li>
+                <li>Timing é fixo (ex: toda sexta 18h)?</li>
+                <li>Zero decisão humana necessária?</li>
+            </ul>
+        </div>
+
+        <p><strong>Se marcou TUDO →</strong> automação completa faz sentido<br>
+        <strong>Se marcou 3-4 →</strong> heartbeat + alias já resolve<br>
+        <strong>Se marcou &lt;3 →</strong> fique na skill documentada</p>
+
+        <hr>
+
+        <h2><span class="emoji">🎓</span>Exercício Prático</h2>
+
+        <p><strong>Tarefa pro aluno:</strong></p>
+
+        <ol>
+            <li>Escolher 1 tarefa repetitiva semanal</li>
+            <li>Documentar como skill (<code>skills/nome/SKILL.md</code>)</li>
+            <li>Criar alias ou script simples</li>
+            <li>Adicionar check no <code>HEARTBEAT.md</code></li>
+            <li>(Opcional) Criar cron se for 100% automátivel</li>
+        </ol>
+
+        <p><strong>Entregáveis:</strong></p>
+        <ul>
+            <li>✅ Arquivo <code>SKILL.md</code> da tarefa</li>
+            <li>✅ Script executável testado</li>
+            <li>✅ Trecho do <code>HEARTBEAT.md</code></li>
+            <li>✅ Screenshot do resultado</li>
+        </ul>
+
+        <hr>
+
+        <div class="footer">
+            <p><strong>A skill mais importante:</strong> Saber quando <strong>NÃO</strong> automatizar.</p>
+            <p>Nem tudo precisa virar cron. Às vezes, um alias já é suficiente.</p>
+        </div>
+    </div>
+</body>
+</html>

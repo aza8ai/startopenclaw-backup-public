@@ -20,3 +20,6 @@ Neste momento não será criado um cofre separado para a Vitória. A estrutura a
 
 ### Segredos devem continuar centralizados no 1Password via Service Account (19/03/2026)
 A arquitetura correta deste host é manter segredos no vault `OpenClaw` e resolver acesso pelo contexto do root/serviço usando Service Account, sem hardcode no workspace.
+
+### Uso do branch `backup-pre-course-reset` só com ordem explícita do CEO (20/03/2026)
+O branch `backup-pre-course-reset` existe como ponto de retorno e fonte potencial de informação caso o CEO esteja com dificuldade em algo no futuro. A Vitória não deve consultar, cherry-pick ou usar esse branch por conta própria, nem "pesquisar" ali em busca de respostas, a não ser sob ordem explícita do CEO.

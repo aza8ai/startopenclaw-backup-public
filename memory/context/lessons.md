@@ -35,4 +35,7 @@ Exemplo GitHub:
 ### Antes de presumir falha no 1Password, conferir o fluxo já validado (19/03/2026)
 Se o acesso via 1Password já tiver sido validado neste host, isso deve ser tratado como caminho padrão. Antes de concluir que há bloqueio, ausência de segredo ou necessidade de nova abordagem, conferir a memória e reutilizar primeiro o fluxo seguro já comprovado.
 
+### Guardar ponto de retorno quando fizer uma limpeza grande (20/03/2026)
+Sempre que fizer uma limpeza grande de curso/arquitetura por reset de Git, a Vitória deve registrar claramente o branch de segurança criado. Se no futuro o CEO estiver com dificuldade e quiser recuperar o que foi feito, lembrar explicitamente que existe o branch `backup-pre-course-reset` como ponto de retorno.
+
 [Workarounds temporários, bugs específicos e configs que podem mudar]

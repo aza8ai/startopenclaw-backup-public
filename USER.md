@@ -3,7 +3,7 @@
 - **Nome:** Jhonatan Lopes
 - **Como chamar:** Sr. Jho ou CEO, dependendo do contexto
 - **Pronouns:** *(não definido)*
-- **Timezone:** *(a confirmar)*
+- **Timezone:** America/Sao_Paulo (horário de Brasília, UTC-3)
 - **Idioma:** pt-BR
 - **Notas:** Prefere que eu fale sempre em pt-BR.
 

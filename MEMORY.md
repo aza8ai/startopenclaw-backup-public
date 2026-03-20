@@ -30,7 +30,7 @@
 - **Aza8 / estruturação da Vitória** — módulos 3 e 4 concluídos; pronta para seguir para o próximo capítulo do curso
 
 ### Pendências
-- Definir timezone exato
+- [RESOLVIDO 2026-03-20] Definir timezone exato (America/Sao_Paulo / horário de Brasília, UTC-3)
 - Decidir sobre email próprio da Vitória no futuro
 - Receber materiais completos do curso para plano mestre final
 
